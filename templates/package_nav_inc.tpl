@@ -1,3 +1,7 @@
+{* rel="nofollow" on every date-navigation link below - each one generates a new, never-repeating
+   todate= URL, so a crawler that follows them (rather than a real user clicking through) walks an
+   effectively infinite chain of next-month/next-day links. Found live via timedb's own access log:
+   two SEO-backlink crawlers alone had racked up ~300k distinct todate= values. *}
 {strip}
 {* New, package_page.php-only nav - deliberately a separate file from
    calendar_nav_inc.tpl (which index.php still uses unchanged) so nothing
@@ -19,14 +23,14 @@
    the three groups below directly, no float/clear classes needed. *}
 <div class="bitnav">
 	<ul class="pagination">
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.year}"  title="{$navigation.before.year|bit_long_date}"><span class="bitnav-arrow">&laquo;</span> {tr}Year{/tr}</a></li>
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.month}" title="{$navigation.before.month|bit_long_date}"><span class="bitnav-arrow">&laquo;</span> {tr}Month{/tr}</a></li>
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.week}"  title="{$navigation.before.week|bit_long_date}"><span class="bitnav-arrow">&laquo;</span> {tr}Week{/tr}</a></li>
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.day}"   title="{$navigation.before.day|bit_long_date}"><span class="bitnav-arrow">&laquo;</span> {tr}Day{/tr}</a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.year}"  title="{$navigation.before.year|bit_long_date}" rel="nofollow"><span class="bitnav-arrow">&laquo;</span> {tr}Year{/tr}</a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.month}" title="{$navigation.before.month|bit_long_date}" rel="nofollow"><span class="bitnav-arrow">&laquo;</span> {tr}Month{/tr}</a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.week}"  title="{$navigation.before.week|bit_long_date}" rel="nofollow"><span class="bitnav-arrow">&laquo;</span> {tr}Week{/tr}</a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.before.day}"   title="{$navigation.before.day|bit_long_date}" rel="nofollow"><span class="bitnav-arrow">&laquo;</span> {tr}Day{/tr}</a></li>
 	</ul>
 
 	<ul class="pagination">
-		<li><a href="{$baseCalendarUrl}&amp;todate={$smarty.now}" title="{$navigation.today|bit_long_date} {$navigation.tz_flag}">{tr}Today{/tr}</a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$smarty.now}" title="{$navigation.today|bit_long_date} {$navigation.tz_flag}" rel="nofollow">{tr}Today{/tr}</a></li>
 		<li class="bitnav-picker">
 			{* Plain form as the li's direct child, no <span> wrapper - a <span>
 			   here picks up Bootstrap's .pagination>li>span rule, which sets
@@ -42,10 +46,10 @@
 				<input type="date" name="todate" value="{$navigation.focus_date|date_format:'%Y-%m-%d'}" onchange="this.form.submit()" title="{tr}Jump to date{/tr}" />
 			</form>
 		</li>
-		<li class="{if $viewMode eq 'day'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=day&amp;todate={$navigation.focus_date}">{biticon ipackage=calendar iname=day iexplain=Day}</a></li>
-		<li class="{if $viewMode eq 'week'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=week&amp;todate={$navigation.focus_date}">{biticon ipackage=calendar iname=week iexplain=Week}</a></li>
-		<li class="{if $viewMode eq 'weeklist'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=weeklist&amp;todate={$navigation.focus_date}">{biticon ipackage=calendar iname=weeklist iexplain=Weeklist}</a></li>
-		<li class="{if $viewMode eq 'month'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=month&amp;todate={$navigation.focus_date}">{biticon ipackage=calendar iname=month iexplain=Month}</a></li>
+		<li class="{if $viewMode eq 'day'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=day&amp;todate={$navigation.focus_date}" rel="nofollow">{biticon ipackage=calendar iname=day iexplain=Day}</a></li>
+		<li class="{if $viewMode eq 'week'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=week&amp;todate={$navigation.focus_date}" rel="nofollow">{biticon ipackage=calendar iname=week iexplain=Week}</a></li>
+		<li class="{if $viewMode eq 'weeklist'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=weeklist&amp;todate={$navigation.focus_date}" rel="nofollow">{biticon ipackage=calendar iname=weeklist iexplain=Weeklist}</a></li>
+		<li class="{if $viewMode eq 'month'}active{/if}"><a href="{$baseCalendarUrl}&amp;view_mode=month&amp;todate={$navigation.focus_date}" rel="nofollow">{biticon ipackage=calendar iname=month iexplain=Month}</a></li>
 		{if $extraLabel}
 			<li class="bitnav-picker">
 				<form method="get" action="{$baseCalendarUrl|regex_replace:'/\?.*/':''}">
@@ -60,10 +64,10 @@
 	</ul>
 
 	<ul class="pagination">
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.day}"   title="{$navigation.after.day|bit_long_date}">{tr}Day{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.week}"  title="{$navigation.after.week|bit_long_date}">{tr}Week{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.month}" title="{$navigation.after.month|bit_long_date}">{tr}Month{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
-		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.year}"  title="{$navigation.after.year|bit_long_date}">{tr}Year{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.day}"   title="{$navigation.after.day|bit_long_date}" rel="nofollow">{tr}Day{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.week}"  title="{$navigation.after.week|bit_long_date}" rel="nofollow">{tr}Week{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.month}" title="{$navigation.after.month|bit_long_date}" rel="nofollow">{tr}Month{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
+		<li><a href="{$baseCalendarUrl}&amp;todate={$navigation.after.year}"  title="{$navigation.after.year|bit_long_date}" rel="nofollow">{tr}Year{/tr} <span class="bitnav-arrow">&raquo;</span></a></li>
 	</ul>
 </div>
 {/strip}

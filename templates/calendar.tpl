@@ -1,3 +1,7 @@
+{* rel="nofollow" on every date-navigation link below - each one generates a new, never-repeating
+   todate= URL, so a crawler that follows them (rather than a real user clicking through) walks an
+   effectively infinite chain of next-month/next-day links. Found live via timedb's own access log:
+   two SEO-backlink crawlers alone had racked up ~300k distinct todate= values. *}
 {strip}
 <div class="display calendar">
 	<div class="header">
@@ -43,7 +47,7 @@
 							{foreach from=$week item=day}
 								<tr>
 									<th style="width:10%">
-										<a href="{$baseCalendarUrl}?view_mode=day&amp;todate={$day.day}&amp;{$url_string}">
+										<a href="{$baseCalendarUrl}?view_mode=day&amp;todate={$day.day}&amp;{$url_string}" rel="nofollow">
 											{$dayNames.$weekday} - {$day.day|cal_date_format:"%d"}
 										</a>
 										{counter assign=weekday print=false}
@@ -85,7 +89,7 @@
 
 						{foreach from=$calMonth key=week_num item=week}
 							<tr>
-								<th><a href="{$baseCalendarUrl}?view_mode=week&amp;todate={$week.6.day}">{$week_num}</a></th>
+								<th><a href="{$baseCalendarUrl}?view_mode=week&amp;todate={$week.6.day}" rel="nofollow">{$week_num}</a></th>
 								{foreach from=$week item=day}
 									{if $smarty.session.calendar.view_mode eq "month"}
 										{if $day.day|cal_date_format:"%m" eq $navigation.focus_month}
@@ -100,7 +104,7 @@
 									<td class="calitems {if $day.day eq $navigation.display_focus_date} current{/if}{if $day.day eq $navigation.today} highlight{/if} {cycle values="odd,even"}">
 										{if $day.day|cal_date_format:"%m" eq $navigation.focus_month || $smarty.session.calendar.view_mode eq "week"}
 											<div class="calnumber">
-												<a href="{$baseCalendarUrl}?view_mode=day&amp;todate={$day.day}&amp;{$url_string}">{$day.day|cal_date_format:"%d"}</a>
+												<a href="{$baseCalendarUrl}?view_mode=day&amp;todate={$day.day}&amp;{$url_string}" rel="nofollow">{$day.day|cal_date_format:"%d"}</a>
 											</div>
 
 											{* - Cell Content - *}

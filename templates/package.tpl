@@ -1,3 +1,7 @@
+{* rel="nofollow" on every date-navigation link below - each one generates a new, never-repeating
+   todate= URL, so a crawler that follows them (rather than a real user clicking through) walks an
+   effectively infinite chain of next-month/next-day links. Found live via timedb's own access log:
+   two SEO-backlink crawlers alone had racked up ~300k distinct todate= values. *}
 {strip}
 {* New, package_page.php-only wrapper - deliberately NOT calendar.tpl. No
    {jstabs}/"Display Options" tab (single fixed content type, nothing to
@@ -46,7 +50,7 @@
 					{foreach from=$week item=day}
 						<tr>
 							<th style="width:10%">
-								<a href="{$baseCalendarUrl}&amp;view_mode=day&amp;todate={$day.day}">
+								<a href="{$baseCalendarUrl}&amp;view_mode=day&amp;todate={$day.day}" rel="nofollow">
 									{$dayNames.$weekday} - {$day.day|cal_date_format:"%d"}
 								</a>
 								{counter assign=weekday print=false}
@@ -87,7 +91,7 @@
 
 				{foreach from=$calMonth key=week_num item=week}
 					<tr>
-						<th><a href="{$baseCalendarUrl}&amp;view_mode=week&amp;todate={$week.6.day}">{$week_num}</a></th>
+						<th><a href="{$baseCalendarUrl}&amp;view_mode=week&amp;todate={$week.6.day}" rel="nofollow">{$week_num}</a></th>
 						{foreach from=$week item=day}
 							{if $viewMode eq "month"}
 								{if $day.day|cal_date_format:"%m" eq $navigation.focus_month}
@@ -102,7 +106,7 @@
 							<td class="calitems {if $day.day eq $navigation.display_focus_date} current{/if}{if $day.day eq $navigation.today} highlight{/if} {cycle values="odd,even"}">
 								{if $day.day|cal_date_format:"%m" eq $navigation.focus_month || $viewMode eq "week"}
 									<div class="calnumber">
-										<a href="{$baseCalendarUrl}&amp;view_mode=day&amp;todate={$day.day}">{$day.day|cal_date_format:"%d"}</a>
+										<a href="{$baseCalendarUrl}&amp;view_mode=day&amp;todate={$day.day}" rel="nofollow">{$day.day|cal_date_format:"%d"}</a>
 									</div>
 
 									{* - Cell Content - *}
