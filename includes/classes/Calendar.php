@@ -59,11 +59,11 @@ class Calendar extends LibertyContent {
 		$pListHash['sort_mode'] = 'event_time_asc';
 		$pListHash['time_limit_column'] = preg_replace( "/(_asc$|_desc$)/i", "", $pListHash['sort_mode'] );
 
+		// "Only my items" (calendar_nav_inc.tpl) puts a user_id on the address; a real id is all that is taken from the
+		// request. (An order_table used to be copied across as well, though no link or form ever set one, and it is
+		// pasted into the query text.)
 		if ( empty( $pListHash['user_id'] ) ) {
-			$pListHash['user_id'] = !empty( $_REQUEST['user_id'] ) ? $_REQUEST['user_id'] : NULL;
-		}
-		if ( !empty( $_REQUEST['order_table'] ) ) {
-			$pListHash['order_table'] = $_REQUEST['order_table'];
+			$pListHash['user_id'] = static::verifyId( $_REQUEST['user_id'] ?? 0 ) ? $_REQUEST['user_id'] : NULL;
 		}
 
 		// Don't think this is required.
@@ -177,37 +177,6 @@ class Calendar extends LibertyContent {
 			$ret['view_end_iso'] = $view_end_iso;
 		}
 		return $ret;
-	}
-
-	/**
-	 * prepare ListHash to ensure errorfree usage
-	 * @param array pListHash hash of parameters for any getList() function
-	 * @return void
-	**/
-	public static function prepGetList( &$pListHash ): void {
-		$pListHash['include_data'] = TRUE;
-		if( !empty( $pListHash['focus_date'] ) ) {
-			$calDates = $this->doRangeCalculations( $pListHash );
-			[ $pListHash['time_limit_start'], $pListHash['time_limit_stop'] ] = $this->resolveViewBounds( $calDates );
-		}
-		if (  empty( $pListHash['sort_mode'] ) ) {
-			$pListHash['sort_mode'] = !empty( $_REQUEST['sort_mode'] ) ? $_REQUEST['sort_mode'] : 'event_time_asc';
-		}
-		$pListHash['time_limit_column'] = preg_replace( "/(_asc$|_desc$)/i", "", $pListHash['sort_mode'] );
-
-		if ( empty( $pListHash['user_id'] ) ) {
-			$pListHash['user_id'] = !empty( $_REQUEST['user_id'] ) ? $_REQUEST['user_id'] : NULL;
-		}
-		if ( !empty( $_REQUEST['order_table'] ) ) {
-			$pListHash['order_table'] = $_REQUEST['order_table'];
-		}
-
-		// Don't think this is required.
-		$pListHash['offset'] = 0;
-		// There should at least be a preference for this.
-		$pListHash['max_records'] = 500;
-
-		LibertyContent::prepGetList( $pListHash );
 	}
 
 	public function buildDay( $pDateHash ) {
