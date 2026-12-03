@@ -18,6 +18,10 @@
 	<div class="body">
 		{include file="bitpackage:calendar/package_nav_inc.tpl"}
 
+		{if $addUrl && $viewMode eq 'day'}
+			<p><a href="{$addUrl}?date={$navigation.focus_date|cal_date_format:"%Y-%m-%d"}" title="{$addTitle|escape}" rel="nofollow">{biticon ipackage="icons" iname="list-add" iexplain=$addTitle} {$addTitle|escape}</a></p>
+		{/if}
+
 		<table class="data caltable {$viewMode}">
 			{if $viewMode eq 'day'}
 				<tr>
