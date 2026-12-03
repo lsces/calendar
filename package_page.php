@@ -47,8 +47,16 @@ $gBitSystem->verifyPermission( 'p_calendar_view' );
 // (see the show_extra handling below), not something every pkg needs - health
 // has none configured.
 FoodDay::register();
+// 'diary' lists the diary package's entries (Radicale calendar events), a virtual type like FoodDay: it registers
+// its own content type the same way, and only when the diary package is active. Its extra type is the health
+// day tiles, a layer to switch on over the diary - the diary is the primary view, health sits on top of it.
+if( $gBitSystem->isPackageActive( 'diary' ) && class_exists( \Bitweaver\Diary\DiaryEntry::class ) ) {
+	\Bitweaver\Diary\DiaryEntry::register();
+}
 $pkgMap = [
 	'health' => [ 'guid' => 'healthday', 'title' => KernelTools::tra( 'Health Calendar' ) ],
+	'diary'  => [ 'guid' => 'diaryentry', 'title' => KernelTools::tra( 'Diary' ),
+	              'extra_guid' => 'healthday', 'extra_label' => KernelTools::tra( 'Show health data' ) ],
 	'food'   => [ 'guid' => 'foodday',   'title' => KernelTools::tra( 'Food Calendar' ),
 	              'extra_guid' => 'foodassembly', 'extra_label' => KernelTools::tra( 'Show individual meals' ) ],
 ];

@@ -10,6 +10,7 @@
 .calitems .calnumber a		{border-width:0; padding:0; background-color:lightgray;}
 /* a month cell is small: an item can wrap its fuller text in .calitem-detail and only the heading shows there */
 .caltable.month .calitem-detail	{display:none;}
+.calitem-time				{font-weight:bold;}
 .calendar					{border:2px solid #999; background-color:#eee; padding:5px;}
 
 /* now for the individual content type settings */
