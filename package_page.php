@@ -71,6 +71,11 @@ $sessionKey = 'calendar_pkg_'.$pkg;
 if( !isset( $_SESSION[$sessionKey] ) ) {
 	$_SESSION[$sessionKey] = [];
 }
+// reset=1 (the links that enter the calendar from elsewhere: a menu, a module, a package's own page) starts from the
+// current month rather than wherever this session last left it; the "show extra" choice is kept.
+if( !empty( $_REQUEST['reset'] ) ) {
+	unset( $_SESSION[$sessionKey]['focus_date'], $_SESSION[$sessionKey]['view_mode'] );
+}
 $gCalendar->processRequestHash( $_REQUEST, $_SESSION[$sessionKey] );
 
 $listHash = $_SESSION[$sessionKey];
