@@ -26,6 +26,18 @@
 .caloptions .calbitbook			,.calitems .calbitbook			a	{border-bottom-color:#777;}
 .caloptions .calbitpage			,.calitems .calbitpage			a	{border-bottom-color:#bbb;}
 
+/* tiles for the packages that supply their own day cells (health, food, diary): a pastel each, so a grid mixing
+   them reads at a glance, with the link in a dark blue that keeps its contrast on the pastel. A dark theme sets its own. */
+.caloptions .calhealthday		,.calitems .calhealthday		a	{border-bottom-color:#d77ab0;}
+.caloptions .calfoodday			,.calitems .calfoodday			a	{border-bottom-color:#6cb868;}
+.caloptions .calfoodassembly	,.calitems .calfoodassembly		a	{border-bottom-color:#9ad396;}
+.caloptions .caldiaryentry		,.calitems .caldiaryentry		a	{border-bottom-color:#5b9bd5;}
+.calitems .calhealthday a		{background-color:#fde0ee;}
+.calitems .calfoodday a			{background-color:#dff3dc;}
+.calitems .calfoodassembly a	{background-color:#e9f7e6;}
+.calitems .caldiaryentry a		{background-color:#dcebfb;}
+.calitems .calhealthday a, .calitems .calfoodday a, .calitems .calfoodassembly a, .calitems .caldiaryentry a	{color:#1f4e79;}
+
 /*
 .caloptions .calbitarticle		,.calitems .calbitarticle		a	{background:#fa6;}
 .caloptions .calbitblog			,.calitems .calbitblog			a	{background:#fa9;}
