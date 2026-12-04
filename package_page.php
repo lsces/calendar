@@ -109,11 +109,16 @@ $gCalendar->setupCalendar( false );
 // health data yet, so no content object to add to) gets a small "add" link by each date. The URL is a
 // redirect that creates whatever the date needs; the link only shows to a user allowed to add.
 $addUrl = null;
+$addTitle = '';
 if( $pkg === 'health' && defined( 'HEALTH_PKG_URL' ) && $gBitUser->hasPermission( 'p_health_update' ) ) {
 	$addUrl = HEALTH_PKG_URL.'add_note.php';
+	$addTitle = KernelTools::tra( 'Add a note on this day' );
+} elseif( $pkg === 'diary' && defined( 'DIARY_PKG_URL' ) && $gBitUser->hasPermission( 'p_diary_update' ) ) {
+	$addUrl = DIARY_PKG_URL.'edit.php';
+	$addTitle = KernelTools::tra( 'Add an entry on this day' );
 }
 $gBitSmarty->assign( 'addUrl',          $addUrl );
-$gBitSmarty->assign( 'addTitle',        KernelTools::tra( 'Add a note on this day' ) );
+$gBitSmarty->assign( 'addTitle',        $addTitle );
 $gBitSmarty->assign( 'baseCalendarUrl', CALENDAR_PKG_URL.'package_page.php?pkg='.$pkg );
 $gBitSmarty->assign( 'viewMode',        $_SESSION[$sessionKey]['view_mode'] ?? 'month' );
 $gBitSmarty->assign( 'pkgTitle',        $pkgMap[$pkg]['title'] );
