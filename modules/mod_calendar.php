@@ -1,5 +1,7 @@
 <?php
 /**
+ * Shows a month calendar with navigation, keeping the focus date in the session.
+ *
  * @version $Header$
  * @package calendar
  * @subpackage modules

@@ -1,5 +1,7 @@
 <?php
 /**
+ * Shows the mini calendar, using the calendar liberty plugin (data.calendar).
+ *
  * @version $Header$
  * @package calendar
  * @subpackage modules
